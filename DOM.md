@@ -157,3 +157,10 @@ test('<tên test>', async ({ page }) => {
     ```
     await page.locator("//input[@id='profile']").setInputFiles("<file-path>");
     ```
+
+## 5. Dialog
+- Dialog cần được handle trước khi thực hiện action mà dialog sẽ xuất hiện
+```
+page.on('dialog', async dialog => dialog.accept())
+await page.click("//button[text()='Delete']");
+```
